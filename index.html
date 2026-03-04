@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens Group | Espejo Virtual y Tienda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <h1 class="logo">LENS<span>GROUP</span></h1>
+                <span class="badge-trujillo">Trujillo</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Colección</a></li>
+                    <li><a href="#">Servicios Oftálmicos</a></li>
+                    <li><a href="#" class="cart-icon">🛒 Carrito (0)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="catalogo-wrapper">
+        <div class="catalogo-header">
+            <h2 class="section-title">Encuentra tu estilo perfecto</h2>
+            <p class="subtitle">Pruébate cualquier montura en tiempo real con nuestra tecnología de Realidad Aumentada.</p>
+        </div>
+        
+        <div id="catalogo-dinamico" class="catalogo">
+            </div>
+    </main>
+
+    <div id="vto-modal" class="modal-oculto">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h3>Espejo Virtual <span>AR</span></h3>
+                    <div class="status-dot"></div>
+                </div>
+                <button id="cerrar-modal">✖</button>
+            </div>
+            
+            <div class="vto-layout">
+                <div id="camera-container">
+                    <div class="vto-loading">Iniciando cámara y rastreo facial...</div>
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="overlay"></canvas>
+                </div>
+
+                <div class="vto-sidebar">
+                    <h4 id="vto-modelo-titulo">Modelo Actual</h4>
+                    <p id="vto-modelo-precio" class="precio-destacado">S/ 0.00</p>
+                    
+                    <div class="color-selector">
+                        <p>Color de montura:</p>
+                        <div class="colores">
+                            <span class="color-btn active" style="background: #000;" title="Negro"></span>
+                            <span class="color-btn" style="background: #774320;" title="Carey"></span>
+                            <span class="color-btn" style="background: #2cb5a9;" title="Turquesa"></span>
+                        </div>
+                    </div>
+
+                    <div class="vto-actions">
+                        <button id="btn-tomar-foto" class="btn-secundario">📸 Tomar Foto</button>
+                        <button class="btn-primario" id="btn-add-cart">Añadir al Carrito</button>
+                        <button class="btn-comprar">Comprar Directamente</button>
+                    </div>
+
+                    <div id="model-selector">
+                        <p>Ver otros modelos:</p>
+                        <div id="botones-cambio-rapido">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-notificacion" class="toast-oculto">
+        Producto añadido al carrito
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+</html>
